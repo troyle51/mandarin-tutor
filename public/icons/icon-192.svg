@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#131320"/>
+      <stop offset="100%" stop-color="#0a0a0f"/>
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4.800000000000001" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="192" height="192" rx="34.56" fill="url(#bg)"/>
+  <rect width="192" height="192" rx="34.56" fill="none" stroke="#00d4ff" stroke-width="2.3040000000000003" opacity="0.3"/>
+  <text
+    x="50%" y="54%"
+    font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+    font-size="86"
+    font-weight="700"
+    fill="#00d4ff"
+    text-anchor="middle"
+    dominant-baseline="middle"
+    filter="url(#glow)"
+  >普</text>
+  <text
+    x="177" y="177"
+    font-size="27"
+    text-anchor="end"
+    dominant-baseline="auto"
+  >🐉</text>
+  <text
+    x="15" y="177"
+    font-family="Arial, sans-serif"
+    font-size="18"
+    font-weight="600"
+    fill="#ffd700"
+    dominant-baseline="auto"
+    opacity="0.85"
+  >tutor</text>
+</svg>
