@@ -7,31 +7,27 @@ const mockUseVoice = useVoice as jest.MockedFunction<typeof useVoice>
 
 const mockSpeak = jest.fn()
 const mockStartListening = jest.fn()
-const mockDownload = jest.fn()
 
 const defaultVoice = {
   state: 'idle' as const,
   sttSupported: true,
   speak: mockSpeak,
   startListening: mockStartListening,
-  download: mockDownload,
 }
 
 beforeEach(() => {
   mockSpeak.mockClear()
   mockStartListening.mockClear()
-  mockDownload.mockClear()
   mockUseVoice.mockReturnValue(defaultVoice)
 })
 
 const word = { character: '好', pinyin: 'hǎo', english: 'good' }
 
 describe('WordCard voice buttons', () => {
-  it('renders all three voice buttons', () => {
+  it('renders voice buttons', () => {
     render(<WordCard word={word} index={0} />)
     expect(screen.getByTitle('Listen')).toBeInTheDocument()
     expect(screen.getByTitle('Check pronunciation')).toBeInTheDocument()
-    expect(screen.getByTitle('Download audio')).toBeInTheDocument()
   })
 
   it('Listen button calls speak on click', () => {
@@ -44,12 +40,6 @@ describe('WordCard voice buttons', () => {
     render(<WordCard word={word} index={0} />)
     fireEvent.click(screen.getByTitle('Check pronunciation'))
     expect(mockStartListening).toHaveBeenCalledTimes(1)
-  })
-
-  it('Download button calls download on click', () => {
-    render(<WordCard word={word} index={0} />)
-    fireEvent.click(screen.getByTitle('Download audio'))
-    expect(mockDownload).toHaveBeenCalledTimes(1)
   })
 
   it('Check button is disabled when sttSupported is false', () => {
@@ -76,9 +66,5 @@ describe('WordCard voice buttons', () => {
     expect(screen.getByTitle('Check pronunciation')).toHaveTextContent('✗')
   })
 
-  it('Download button shows ⏳ while downloading', () => {
-    mockUseVoice.mockReturnValue({ ...defaultVoice, state: 'downloading' })
-    render(<WordCard word={word} index={0} />)
-    expect(screen.getByTitle('Download audio')).toHaveTextContent('⏳')
-  })
+
 })

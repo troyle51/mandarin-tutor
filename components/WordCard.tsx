@@ -13,7 +13,7 @@ interface WordCardProps {
 export default function WordCard({ word, index, isKnown, onToggleKnown }: WordCardProps) {
   const [flipped, setFlipped] = useState(false)
   const [showPinyin, setShowPinyin] = useState(true)
-  const { state, sttSupported, speak, startListening, download } = useVoice(word.character)
+  const { state, sttSupported, speak, startListening } = useVoice(word.character)
 
   return (
     <div className="flex flex-col gap-2">
@@ -106,19 +106,6 @@ export default function WordCard({ word, index, isKnown, onToggleKnown }: WordCa
           {state === 'pass' ? '✓' : state === 'fail' ? '✗' : '🎤'}
         </button>
 
-        {/* Download */}
-        <button
-          title="Download audio"
-          onClick={(e) => { e.stopPropagation(); download() }}
-          disabled={state !== 'idle'}
-          className={`flex-1 py-1.5 text-sm rounded-lg border transition-all disabled:opacity-30 disabled:cursor-not-allowed ${
-            state === 'downloading'
-              ? 'border-[#ffd700]/60 bg-[#ffd700]/10 text-[#ffd700] animate-pulse'
-              : 'border-[#1a1a28] text-[#6b7280] hover:text-[#ffd700] hover:border-[#ffd700]/30'
-          }`}
-        >
-          {state === 'downloading' ? '⏳' : '⬇'}
-        </button>
       </div>
     </div>
   )

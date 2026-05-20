@@ -1,14 +1,13 @@
 'use client'
 import { useState, useEffect, useCallback } from 'react'
 
-export type VoiceState = 'idle' | 'playing' | 'listening' | 'pass' | 'fail' | 'downloading'
+export type VoiceState = 'idle' | 'playing' | 'listening' | 'pass' | 'fail'
 
 export interface UseVoiceReturn {
   state: VoiceState
   sttSupported: boolean
   speak: () => void
   startListening: () => void
-  download: () => void
 }
 
 export function useVoice(character: string): UseVoiceReturn {
@@ -70,27 +69,5 @@ export function useVoice(character: string): UseVoiceReturn {
     }
   }, [character, sttSupported])
 
-  const download = useCallback(async () => {
-    setState('downloading')
-    const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(character)}&tl=zh-CN&client=tw-ob`
-    try {
-      const response = await fetch(url)
-      if (!response.ok) throw new Error('fetch failed')
-      const blob = await response.blob()
-      const objectUrl = URL.createObjectURL(blob)
-      const a = document.createElement('a')
-      a.href = objectUrl
-      a.download = `${character}.mp3`
-      document.body.appendChild(a)
-      a.click()
-      document.body.removeChild(a)
-      URL.revokeObjectURL(objectUrl)
-    } catch {
-      window.open(url)
-    } finally {
-      setState('idle')
-    }
-  }, [character])
-
-  return { state, sttSupported, speak, startListening, download }
+  return { state, sttSupported, speak, startListening }
 }
