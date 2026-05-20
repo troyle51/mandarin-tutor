@@ -11,14 +11,23 @@ export default function SpeakButton({ text, className = '' }: SpeakButtonProps) 
 
   const speak = useCallback(() => {
     if (typeof window === 'undefined' || !window.speechSynthesis) return
-    window.speechSynthesis.cancel()
-    const utterance = new SpeechSynthesisUtterance(text)
-    utterance.lang = 'zh-CN'
-    utterance.rate = 0.8
-    utterance.onend = () => setPlaying(false)
-    utterance.onerror = () => setPlaying(false)
+
+    const doSpeak = () => {
+      window.speechSynthesis.cancel()
+      const utterance = new SpeechSynthesisUtterance(text)
+      utterance.lang = 'zh-CN'
+      utterance.rate = 0.8
+      utterance.onend = () => setPlaying(false)
+      utterance.onerror = () => setPlaying(false)
+      window.speechSynthesis.speak(utterance)
+    }
+
     setPlaying(true)
-    window.speechSynthesis.speak(utterance)
+    if (window.speechSynthesis.getVoices().length > 0) {
+      doSpeak()
+    } else {
+      window.speechSynthesis.addEventListener('voiceschanged', doSpeak, { once: true })
+    }
   }, [text])
 
   return (

@@ -23,14 +23,23 @@ export function useVoice(character: string): UseVoiceReturn {
 
   const speak = useCallback(() => {
     if (typeof window === 'undefined' || !window.speechSynthesis) return
-    window.speechSynthesis.cancel()
-    const utterance = new SpeechSynthesisUtterance(character)
-    utterance.lang = 'zh-CN'
-    utterance.rate = 0.8
-    utterance.onend = () => setState('idle')
-    utterance.onerror = () => setState('idle')
+
+    const doSpeak = () => {
+      window.speechSynthesis.cancel()
+      const utterance = new SpeechSynthesisUtterance(character)
+      utterance.lang = 'zh-CN'
+      utterance.rate = 0.8
+      utterance.onend = () => setState('idle')
+      utterance.onerror = () => setState('idle')
+      window.speechSynthesis.speak(utterance)
+    }
+
     setState('playing')
-    window.speechSynthesis.speak(utterance)
+    if (window.speechSynthesis.getVoices().length > 0) {
+      doSpeak()
+    } else {
+      window.speechSynthesis.addEventListener('voiceschanged', doSpeak, { once: true })
+    }
   }, [character])
 
   const startListening = useCallback(() => {
