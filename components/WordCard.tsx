@@ -114,6 +114,24 @@ export default function WordCard({ word, index, isKnown, onToggleKnown }: WordCa
 
       </div>
 
+      {state === 'listening' && (
+        <div className="flex items-center justify-center gap-2 py-1.5 rounded-lg border border-red-500/30 bg-red-500/5">
+          <span className="text-red-400 text-xs font-medium">Listening</span>
+          <div className="flex items-end gap-0.5 h-4">
+            {[3, 6, 4, 7, 3, 5, 4].map((h, i) => (
+              <div
+                key={i}
+                className="w-0.5 rounded-full bg-red-400"
+                style={{
+                  height: `${h * 2}px`,
+                  animation: `soundBar 0.8s ease-in-out ${i * 0.1}s infinite alternate`,
+                }}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
       {micPermission === 'denied' && (
         <button
           onClick={(e) => { e.stopPropagation(); requestMicPermission() }}
