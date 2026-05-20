@@ -11,6 +11,7 @@ jest.mock('next/navigation', () => ({
 }))
 
 jest.mock('@/components/SpeakButton', () => ({
+  __esModule: true,
   default: () => null,
 }))
 

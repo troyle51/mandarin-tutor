@@ -5,10 +5,7 @@ import { useRouter } from 'next/navigation'
 import { getDueCharacters, updateSRS } from '@/lib/srs'
 import { vocabBlocks } from '@/lib/vocabulary'
 import { hskWords } from '@/lib/hsk-vocabulary'
-// Use require to avoid SWC _interop_require_default wrapping the Jest mock
-// eslint-disable-next-line @typescript-eslint/no-require-imports
-const _SpeakButtonMod = require('@/components/SpeakButton') as { default?: (props: { text: string }) => JSX.Element | null }
-const SpeakButton = (_SpeakButtonMod.default ?? _SpeakButtonMod) as (props: { text: string }) => JSX.Element | null
+import SpeakButton from '@/components/SpeakButton'
 
 interface ReviewWord {
   character: string
