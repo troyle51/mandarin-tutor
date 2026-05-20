@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import { Word } from '@/lib/vocabulary'
+import { useVoice } from '@/lib/useVoice'
 
 interface WordCardProps {
   word: Word
@@ -12,6 +13,7 @@ interface WordCardProps {
 export default function WordCard({ word, index, isKnown, onToggleKnown }: WordCardProps) {
   const [flipped, setFlipped] = useState(false)
   const [showPinyin, setShowPinyin] = useState(true)
+  const { state, sttSupported, speak, startListening, download } = useVoice(word.character)
 
   return (
     <div className="flex flex-col gap-2">
@@ -21,7 +23,7 @@ export default function WordCard({ word, index, isKnown, onToggleKnown }: WordCa
         onClick={() => setFlipped(!flipped)}
       >
         <div className="flip-card-inner w-full h-full">
-          {/* Front - Chinese */}
+          {/* Front — Chinese */}
           <div className={`flip-card-front w-full h-full rounded-xl border p-4 flex flex-col items-center justify-center gap-2 cursor-pointer select-none transition-all ${
             isKnown
               ? 'border-[#00ff88]/30 bg-[#00ff88]/5'
@@ -34,7 +36,7 @@ export default function WordCard({ word, index, isKnown, onToggleKnown }: WordCa
             )}
           </div>
 
-          {/* Back - English */}
+          {/* Back — English */}
           <div className={`flip-card-back w-full h-full rounded-xl border p-4 flex flex-col items-center justify-center gap-2 cursor-pointer select-none ${
             isKnown
               ? 'border-[#00ff88]/40 bg-[#00ff88]/8'
@@ -47,7 +49,7 @@ export default function WordCard({ word, index, isKnown, onToggleKnown }: WordCa
         </div>
       </div>
 
-      {/* Controls */}
+      {/* Pinyin / Known controls */}
       <div className="flex gap-2">
         <button
           onClick={(e) => { e.stopPropagation(); setShowPinyin(!showPinyin) }}
@@ -67,6 +69,56 @@ export default function WordCard({ word, index, isKnown, onToggleKnown }: WordCa
             {isKnown ? '✓ Known' : 'Mark Known'}
           </button>
         )}
+      </div>
+
+      {/* Voice controls */}
+      <div className="flex gap-2">
+        {/* Listen */}
+        <button
+          title="Listen"
+          onClick={(e) => { e.stopPropagation(); speak() }}
+          disabled={state === 'listening'}
+          className={`flex-1 py-1.5 text-sm rounded-lg border transition-all disabled:opacity-30 disabled:cursor-not-allowed ${
+            state === 'playing'
+              ? 'border-[#00d4ff]/60 bg-[#00d4ff]/10 text-[#00d4ff] animate-pulse'
+              : 'border-[#1a1a28] text-[#6b7280] hover:text-[#00d4ff] hover:border-[#00d4ff]/30'
+          }`}
+        >
+          🔊
+        </button>
+
+        {/* Check pronunciation */}
+        <button
+          title="Check pronunciation"
+          onClick={(e) => { e.stopPropagation(); startListening() }}
+          disabled={!sttSupported || state !== 'idle'}
+          aria-busy={state === 'listening'}
+          className={`flex-1 py-1.5 text-sm rounded-lg border transition-all disabled:opacity-30 disabled:cursor-not-allowed ${
+            state === 'listening'
+              ? 'border-red-500/60 bg-red-500/10 text-red-400 animate-pulse'
+              : state === 'pass'
+              ? 'border-[#00ff88]/60 bg-[#00ff88]/10 text-[#00ff88]'
+              : state === 'fail'
+              ? 'border-red-500/60 bg-red-500/10 text-red-400'
+              : 'border-[#1a1a28] text-[#6b7280] hover:text-[#ffd700] hover:border-[#ffd700]/30'
+          }`}
+        >
+          {state === 'pass' ? '✓' : state === 'fail' ? '✗' : '🎤'}
+        </button>
+
+        {/* Download */}
+        <button
+          title="Download audio"
+          onClick={(e) => { e.stopPropagation(); download() }}
+          disabled={state !== 'idle'}
+          className={`flex-1 py-1.5 text-sm rounded-lg border transition-all disabled:opacity-30 disabled:cursor-not-allowed ${
+            state === 'downloading'
+              ? 'border-[#ffd700]/60 bg-[#ffd700]/10 text-[#ffd700] animate-pulse'
+              : 'border-[#1a1a28] text-[#6b7280] hover:text-[#ffd700] hover:border-[#ffd700]/30'
+          }`}
+        >
+          {state === 'downloading' ? '⏳' : '⬇'}
+        </button>
       </div>
     </div>
   )
