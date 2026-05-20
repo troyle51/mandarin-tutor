@@ -86,12 +86,6 @@ body {
   transition-duration: 150ms;
 }
 
-/* Listening waveform */
-@keyframes soundBar {
-  from { transform: scaleY(0.3); opacity: 0.5; }
-  to   { transform: scaleY(1);   opacity: 1;   }
-}
-
 /* Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
