@@ -13,7 +13,7 @@ interface WordCardProps {
 export default function WordCard({ word, index, isKnown, onToggleKnown }: WordCardProps) {
   const [flipped, setFlipped] = useState(false)
   const [showPinyin, setShowPinyin] = useState(true)
-  const { state, sttSupported, speak, startListening } = useVoice(word.character)
+  const { state, sttSupported, micPermission, speak, startListening } = useVoice(word.character)
 
   return (
     <div className="flex flex-col gap-2">
@@ -72,7 +72,7 @@ export default function WordCard({ word, index, isKnown, onToggleKnown }: WordCa
       </div>
 
       {/* Voice controls */}
-      <div className="flex gap-2">
+      <div className="relative flex gap-2 pb-1">
         {/* Listen */}
         <button
           title="Listen"
@@ -89,9 +89,13 @@ export default function WordCard({ word, index, isKnown, onToggleKnown }: WordCa
 
         {/* Check pronunciation */}
         <button
-          title={!sttSupported ? 'Use Chrome or Edge to check pronunciation' : 'Check pronunciation'}
+          title={
+            !sttSupported ? 'Use Chrome or Edge to check pronunciation'
+            : micPermission === 'denied' ? 'Microphone blocked — allow it in browser site settings'
+            : 'Check pronunciation'
+          }
           onClick={(e) => { e.stopPropagation(); startListening() }}
-          disabled={!sttSupported || state !== 'idle'}
+          disabled={!sttSupported || micPermission === 'denied' || state !== 'idle'}
           aria-busy={state === 'listening'}
           className={`flex-1 py-1.5 text-sm rounded-lg border transition-all disabled:opacity-30 disabled:cursor-not-allowed ${
             state === 'listening'
@@ -100,13 +104,18 @@ export default function WordCard({ word, index, isKnown, onToggleKnown }: WordCa
               ? 'border-[#00ff88]/60 bg-[#00ff88]/10 text-[#00ff88]'
               : state === 'fail'
               ? 'border-red-500/60 bg-red-500/10 text-red-400'
-              : state === 'denied'
+              : micPermission === 'denied'
               ? 'border-orange-500/60 bg-orange-500/10 text-orange-400'
               : 'border-[#1a1a28] text-[#6b7280] hover:text-[#ffd700] hover:border-[#ffd700]/30'
           }`}
         >
-          {state === 'pass' ? '✓' : state === 'fail' ? '✗' : state === 'denied' ? '🚫' : '🎤'}
+          {state === 'pass' ? '✓' : state === 'fail' ? '✗' : micPermission === 'denied' ? '🚫' : '🎤'}
         </button>
+        {micPermission === 'denied' && (
+          <div className="absolute -bottom-5 left-0 right-0 text-center text-[10px] text-orange-400 whitespace-nowrap">
+            Allow mic in browser site settings
+          </div>
+        )}
 
       </div>
     </div>

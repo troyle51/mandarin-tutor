@@ -3,9 +3,12 @@ import { useState, useEffect, useCallback } from 'react'
 
 export type VoiceState = 'idle' | 'playing' | 'listening' | 'pass' | 'fail' | 'denied'
 
+export type MicPermission = 'unknown' | 'prompt' | 'granted' | 'denied'
+
 export interface UseVoiceReturn {
   state: VoiceState
   sttSupported: boolean
+  micPermission: MicPermission
   speak: () => void
   startListening: () => void
 }
@@ -13,12 +16,22 @@ export interface UseVoiceReturn {
 export function useVoice(character: string): UseVoiceReturn {
   const [state, setState] = useState<VoiceState>('idle')
   const [sttSupported, setSttSupported] = useState(false)
+  const [micPermission, setMicPermission] = useState<MicPermission>('unknown')
 
   useEffect(() => {
-    setSttSupported(
+    const supported =
       typeof window !== 'undefined' &&
-        ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window)
-    )
+      ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window)
+    setSttSupported(supported)
+
+    if (!supported || !navigator.permissions) return
+    navigator.permissions
+      .query({ name: 'microphone' as PermissionName })
+      .then((status) => {
+        setMicPermission(status.state as MicPermission)
+        status.onchange = () => setMicPermission(status.state as MicPermission)
+      })
+      .catch(() => {})
   }, [])
 
   const speak = useCallback(() => {
@@ -66,8 +79,9 @@ export function useVoice(character: string): UseVoiceReturn {
 
     recognition.onerror = (event: any) => {
       const denied = event.error === 'not-allowed' || event.error === 'service-not-allowed'
+      if (denied) setMicPermission('denied')
       setState(denied ? 'denied' : 'fail')
-      setTimeout(() => setState('idle'), 2500)
+      if (!denied) setTimeout(() => setState('idle'), 2500)
     }
 
     recognition.onend = () => {
@@ -85,5 +99,5 @@ export function useVoice(character: string): UseVoiceReturn {
     }
   }, [character, sttSupported])
 
-  return { state, sttSupported, speak, startListening }
+  return { state, sttSupported, micPermission, speak, startListening }
 }
