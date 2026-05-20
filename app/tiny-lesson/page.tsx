@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import { tinyLessons, TinyLesson } from '@/lib/tiny-lessons'
+import SpeakButton from '@/components/SpeakButton'
 
 export default function TinyLessonPage() {
   const [selected, setSelected] = useState<TinyLesson | null>(null)
@@ -52,7 +53,10 @@ export default function TinyLessonPage() {
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {selected.vocabulary.map((word, i) => (
               <div key={i} className="bg-[#12121a] border border-[#1a1a28] rounded-xl p-4 hover:border-[#00d4ff]/30 transition-all">
-                <div className="chinese text-3xl font-medium text-[#e2e8f0] mb-1">{word.character}</div>
+                <div className="flex items-center gap-2 mb-1">
+                  <div className="chinese text-3xl font-medium text-[#e2e8f0] flex-1">{word.character}</div>
+                  <SpeakButton text={word.character} className="shrink-0" />
+                </div>
                 {showPinyin && <div className="text-[#00d4ff] text-sm">{word.pinyin}</div>}
                 {showTranslation && <div className="text-[#94a3b8] text-sm mt-1">{word.english}</div>}
               </div>
@@ -66,7 +70,10 @@ export default function TinyLessonPage() {
           <div className="space-y-3">
             {selected.phrases.map((phrase, i) => (
               <div key={i} className="bg-[#12121a] border border-[#1a1a28] rounded-xl p-4 hover:border-[#00ff88]/20 transition-all">
-                <div className="chinese text-xl font-medium text-[#e2e8f0]">{phrase.chinese}</div>
+                <div className="flex items-start gap-2">
+                  <div className="chinese text-xl font-medium text-[#e2e8f0] flex-1">{phrase.chinese}</div>
+                  <SpeakButton text={phrase.chinese} className="shrink-0" />
+                </div>
                 {showPinyin && <div className="text-[#00d4ff] text-sm mt-1">{phrase.pinyin}</div>}
                 {showTranslation && <div className="text-[#94a3b8] text-sm mt-1">{phrase.english}</div>}
               </div>
