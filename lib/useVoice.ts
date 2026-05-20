@@ -11,6 +11,7 @@ export interface UseVoiceReturn {
   micPermission: MicPermission
   speak: () => void
   startListening: () => void
+  requestMicPermission: () => Promise<void>
 }
 
 export function useVoice(character: string): UseVoiceReturn {
@@ -99,5 +100,16 @@ export function useVoice(character: string): UseVoiceReturn {
     }
   }, [character, sttSupported])
 
-  return { state, sttSupported, micPermission, speak, startListening }
+  const requestMicPermission = useCallback(async () => {
+    if (!navigator.mediaDevices?.getUserMedia) return
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+      stream.getTracks().forEach(t => t.stop())
+      setMicPermission('granted')
+    } catch {
+      setMicPermission('denied')
+    }
+  }, [])
+
+  return { state, sttSupported, micPermission, speak, startListening, requestMicPermission }
 }

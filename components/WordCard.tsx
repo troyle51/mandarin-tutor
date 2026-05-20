@@ -13,7 +13,7 @@ interface WordCardProps {
 export default function WordCard({ word, index, isKnown, onToggleKnown }: WordCardProps) {
   const [flipped, setFlipped] = useState(false)
   const [showPinyin, setShowPinyin] = useState(true)
-  const { state, sttSupported, micPermission, speak, startListening } = useVoice(word.character)
+  const { state, sttSupported, micPermission, speak, startListening, requestMicPermission } = useVoice(word.character)
 
   return (
     <div className="flex flex-col gap-2">
@@ -111,13 +111,17 @@ export default function WordCard({ word, index, isKnown, onToggleKnown }: WordCa
         >
           {state === 'pass' ? '✓' : state === 'fail' ? '✗' : micPermission === 'denied' ? '🚫' : '🎤'}
         </button>
-        {micPermission === 'denied' && (
-          <div className="absolute -bottom-5 left-0 right-0 text-center text-[10px] text-orange-400 whitespace-nowrap">
-            Allow mic in browser site settings
-          </div>
-        )}
 
       </div>
+
+      {micPermission === 'denied' && (
+        <button
+          onClick={(e) => { e.stopPropagation(); requestMicPermission() }}
+          className="w-full py-1.5 text-xs rounded-lg border border-orange-500/40 bg-orange-500/5 text-orange-400 hover:bg-orange-500/15 transition-all"
+        >
+          🎙 Set mic to "Ask" in settings, then tap here to grant access
+        </button>
+      )}
     </div>
   )
 }
