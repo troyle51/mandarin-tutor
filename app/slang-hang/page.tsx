@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import { slangConversations, SlangConversation } from '@/lib/slang-conversations'
+import SpeakButton from '@/components/SpeakButton'
 
 export default function SlangHangPage() {
   const [selected, setSelected] = useState<SlangConversation | null>(null)
@@ -69,7 +70,10 @@ export default function SlangHangPage() {
                 </div>
                 <div className="text-[#6b7280] text-xs font-medium">{msg.speaker}</div>
               </div>
-              <div className="chinese text-xl font-medium text-[#e2e8f0] leading-relaxed">{msg.chinese}</div>
+              <div className="flex items-start gap-2">
+                <div className="chinese text-xl font-medium text-[#e2e8f0] leading-relaxed flex-1">{msg.chinese}</div>
+                <SpeakButton text={msg.chinese} className="mt-0.5 shrink-0" />
+              </div>
               {showPinyin && (
                 <div className="text-[#00d4ff] text-sm">{msg.pinyin}</div>
               )}
