@@ -89,7 +89,7 @@ export default function WordCard({ word, index, isKnown, onToggleKnown }: WordCa
 
         {/* Check pronunciation */}
         <button
-          title="Check pronunciation"
+          title={!sttSupported ? 'Use Chrome or Edge to check pronunciation' : 'Check pronunciation'}
           onClick={(e) => { e.stopPropagation(); startListening() }}
           disabled={!sttSupported || state !== 'idle'}
           aria-busy={state === 'listening'}
@@ -100,10 +100,12 @@ export default function WordCard({ word, index, isKnown, onToggleKnown }: WordCa
               ? 'border-[#00ff88]/60 bg-[#00ff88]/10 text-[#00ff88]'
               : state === 'fail'
               ? 'border-red-500/60 bg-red-500/10 text-red-400'
+              : state === 'denied'
+              ? 'border-orange-500/60 bg-orange-500/10 text-orange-400'
               : 'border-[#1a1a28] text-[#6b7280] hover:text-[#ffd700] hover:border-[#ffd700]/30'
           }`}
         >
-          {state === 'pass' ? '✓' : state === 'fail' ? '✗' : '🎤'}
+          {state === 'pass' ? '✓' : state === 'fail' ? '✗' : state === 'denied' ? '🚫' : '🎤'}
         </button>
 
       </div>

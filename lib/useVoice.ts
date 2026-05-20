@@ -1,7 +1,7 @@
 'use client'
 import { useState, useEffect, useCallback } from 'react'
 
-export type VoiceState = 'idle' | 'playing' | 'listening' | 'pass' | 'fail'
+export type VoiceState = 'idle' | 'playing' | 'listening' | 'pass' | 'fail' | 'denied'
 
 export interface UseVoiceReturn {
   state: VoiceState
@@ -64,10 +64,17 @@ export function useVoice(character: string): UseVoiceReturn {
       setTimeout(() => setState('idle'), 2000)
     }
 
-    recognition.onerror = () => setState('idle')
+    recognition.onerror = (event: any) => {
+      const denied = event.error === 'not-allowed' || event.error === 'service-not-allowed'
+      setState(denied ? 'denied' : 'fail')
+      setTimeout(() => setState('idle'), 2500)
+    }
 
     recognition.onend = () => {
-      if (!gotResult) setState('idle')
+      if (!gotResult) {
+        setState('fail')
+        setTimeout(() => setState('idle'), 2000)
+      }
     }
 
     setState('listening')
