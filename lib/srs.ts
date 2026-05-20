@@ -32,6 +32,7 @@ export function getSRSData(): SRSData {
 }
 
 function saveSRSData(data: SRSData): void {
+  if (typeof window === 'undefined') return
   localStorage.setItem('srs_data', JSON.stringify(data))
 }
 
@@ -55,8 +56,8 @@ export function updateSRS(character: string, gotIt: boolean): void {
   }
   data[character] = entry
   saveSRSData(data)
-  _updateAccuracyHistory(gotIt)
-  _updateStreak()
+  updateAccuracyHistory(gotIt)
+  updateStreak()
 }
 
 export function getDueCharacters(): string[] {
@@ -71,7 +72,8 @@ export function getWordSRS(character: string): SRSEntry | null {
   return getSRSData()[character] ?? null
 }
 
-function _updateAccuracyHistory(gotIt: boolean): void {
+function updateAccuracyHistory(gotIt: boolean): void {
+  if (typeof window === 'undefined') return
   const history: boolean[] = JSON.parse(
     localStorage.getItem('srs_accuracy_history') || '[]'
   )
@@ -80,7 +82,8 @@ function _updateAccuracyHistory(gotIt: boolean): void {
   localStorage.setItem('srs_accuracy_history', JSON.stringify(history))
 }
 
-function _updateStreak(): void {
+function updateStreak(): void {
+  if (typeof window === 'undefined') return
   const t = today()
   const last = localStorage.getItem('srs_last_review_date')
   let streak = parseInt(localStorage.getItem('srs_streak') || '0', 10)

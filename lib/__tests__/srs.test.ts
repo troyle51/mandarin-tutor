@@ -141,3 +141,20 @@ describe('streak', () => {
     expect(getSRSStats().streak).toBe(1)
   })
 })
+
+describe('getSRSData', () => {
+  it('returns all entries keyed by character', () => {
+    addToSRS('好')
+    addToSRS('大')
+    const data = getSRSData()
+    expect(data['好']).toBeDefined()
+    expect(data['大']).toBeDefined()
+  })
+})
+
+describe('updateSRS on unknown character', () => {
+  it('updateSRS on unknown character creates an entry', () => {
+    updateSRS('未知', true)
+    expect(getWordSRS('未知')).not.toBeNull()
+  })
+})
