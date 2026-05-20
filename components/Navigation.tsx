@@ -3,10 +3,12 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 const navItems = [
-  { href: '/', label: '每日词汇', labelEn: 'Daily Vocab', emoji: '📚' },
-  { href: '/tiny-lesson', label: '情景对话', labelEn: 'Tiny Lesson', emoji: '💬' },
-  { href: '/slang-hang', label: '地道口语', labelEn: 'Slang Hang', emoji: '🎭' },
-  { href: '/vocab-story', label: '词汇故事', labelEn: 'Vocab Story', emoji: '📖' },
+  { href: '/', label: '首页', labelEn: 'Home', emoji: '🏠' },
+  { href: '/vocab', label: '每日词汇', labelEn: 'Vocab', emoji: '📚' },
+  { href: '/hsk', label: 'HSK', labelEn: 'HSK', emoji: '🎓' },
+  { href: '/slang-hang', label: '地道口语', labelEn: 'Slang', emoji: '🎭' },
+  { href: '/tiny-lesson', label: '情景对话', labelEn: 'Lesson', emoji: '💬' },
+  { href: '/vocab-story', label: '词汇故事', labelEn: 'Story', emoji: '📖' },
 ]
 
 export default function Navigation() {
