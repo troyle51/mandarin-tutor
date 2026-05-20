@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { vocabStories } from '@/lib/vocab-stories'
 import { vocabBlocks } from '@/lib/vocabulary'
+import SpeakButton from '@/components/SpeakButton'
 
 export default function VocabStoryPage() {
   const [selectedBlock, setSelectedBlock] = useState<number | null>(null)
@@ -71,8 +72,11 @@ export default function VocabStoryPage() {
 
             {/* Chinese text */}
             <div className="space-y-3">
-              <div className="chinese text-lg leading-relaxed text-[#e2e8f0] p-4 bg-[#1a1a28] rounded-lg">
-                {story.text}
+              <div className="relative">
+                <div className="chinese text-lg leading-relaxed text-[#e2e8f0] p-4 bg-[#1a1a28] rounded-lg pr-12">
+                  {story.text}
+                </div>
+                <SpeakButton text={story.text} className="absolute top-2 right-2" />
               </div>
               {showPinyin && (
                 <div className="text-[#00d4ff] text-sm leading-relaxed p-4 bg-[#00d4ff]/5 rounded-lg border border-[#00d4ff]/10">
@@ -93,7 +97,10 @@ export default function VocabStoryPage() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {block.words.map((word, i) => (
                 <div key={i} className="bg-[#12121a] border border-[#1a1a28] rounded-lg p-3 hover:border-[#00d4ff]/20 transition-all">
-                  <div className="chinese text-xl font-medium text-[#e2e8f0]">{word.character}</div>
+                  <div className="flex items-center gap-1 mb-0.5">
+                    <div className="chinese text-xl font-medium text-[#e2e8f0] flex-1">{word.character}</div>
+                    <SpeakButton text={word.character} className="w-6 h-6 shrink-0 text-xs" />
+                  </div>
                   <div className="text-[#00d4ff] text-xs">{word.pinyin}</div>
                   <div className="text-[#6b7280] text-xs mt-0.5">{word.english}</div>
                 </div>
