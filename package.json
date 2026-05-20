@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:https": "next dev --experimental-https",
+    "tunnel": "npx ngrok http 3000",
     "build": "next build",
     "start": "next start",
     "test": "jest",
